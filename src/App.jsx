@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './styles/globals.css';
 
 // ---------------------------------------------------------------------------
@@ -30,6 +30,8 @@ const icons = {
     'M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0z',
   ],
   code: 'M5.854 4.854a.5.5 0 1 0-.708-.708l-3.5 3.5a.5.5 0 0 0 0 .708l3.5 3.5a.5.5 0 0 0 .708-.708L2.707 8zm4.292 0a.5.5 0 0 1 .708-.708l3.5 3.5a.5.5 0 0 1 0 .708l-3.5 3.5a.5.5 0 0 1-.708-.708L13.293 8z',
+  spark: 'M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z',
+  cloud: 'M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383',
   play: 'm11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393',
   file: 'M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2m5.5 1.5v2a1 1 0 0 0 1 1h2zM4.5 8a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h7a.5.5 0 0 0 0-1zm0 2a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1z',
 };
@@ -198,11 +200,33 @@ const experience = [
   },
 ];
 
-const skills = {
-  'AI & ML': ['LLMs', 'LangGraph', 'LangChain', 'RAG', 'Prompt engineering', 'Sentence-transformer embeddings', 'NLP', 'Deep learning', 'Gradient boosting', 'Time series (LSTM)', 'Attention mechanisms', 'Autoencoders', 'TensorFlow'],
-  'Engineering': ['Python', 'TypeScript', 'JavaScript', 'FastAPI', 'Flask', 'React', 'REST APIs', 'HTML/CSS', 'pytest', 'Docling', 'Data structures & algorithms', 'OOP'],
-  'Cloud & data': ['AWS', 'Docker', 'CI/CD', 'Git', 'MySQL', 'Hugging Face Spaces', 'Power BI', 'KNIME', 'RPA', 'Data visualisation', 'Data mining'],
-};
+// `core` = what I use most and can go deep on; `more` = also comfortable with.
+const skills = [
+  {
+    group: 'AI & ML',
+    tone: 'blue',
+    icon: 'spark',
+    blurb: 'LLM apps, agents and classic ML, with the checks that make them trustworthy.',
+    core: ['LLMs', 'LangGraph agents', 'RAG', 'Prompt engineering', 'Gradient boosting', 'Guardrails & human review'],
+    more: ['LangChain', 'Embeddings', 'NLP', 'Deep learning', 'LSTM / attention', 'Autoencoders', 'TensorFlow', 'scikit-learn'],
+  },
+  {
+    group: 'Engineering',
+    tone: 'violet',
+    icon: 'code',
+    blurb: 'Full-stack: Python services behind React front ends, with tests.',
+    core: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQL', 'pytest'],
+    more: ['Flask', 'JavaScript', 'REST APIs', 'Docling', 'HTML/CSS', 'Data structures & algorithms', 'OOP'],
+  },
+  {
+    group: 'Cloud & data',
+    tone: 'green',
+    icon: 'cloud',
+    blurb: 'Shipping and running it: AWS, containers, CI/CD and monitoring.',
+    core: ['AWS (EC2, S3, SQS, Lambda)', 'Docker', 'CI/CD', 'MySQL'],
+    more: ['Jenkins', 'GitHub Actions', 'CloudWatch / SNS', 'DynamoDB', 'Redis', 'Git', 'Hugging Face Spaces', 'Power BI', 'KNIME'],
+  },
+];
 
 const nav = [
   ['Projects', '#projects'],
@@ -274,14 +298,54 @@ function ProjectCard({ p }) {
 // ---------------------------------------------------------------------------
 // Page
 // ---------------------------------------------------------------------------
+// Which nav section is on screen: the last one whose top has passed just
+// below the sticky bar, or the last section once you hit the bottom of the page.
+function useActiveSection(ids) {
+  const [active, setActive] = useState('');
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) return setActive(ids[ids.length - 1]);
+      let current = '';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 120) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [ids]);
+  return active;
+}
+
+const navIds = nav.map(([, href]) => href.slice(1));
+
 export default function App() {
+  const active = useActiveSection(navIds);
   return (
     <>
       <header className="topbar">
         <div className="wrap topbar-inner">
           <a href="#top" className="brand">Parami Krishnamurthy</a>
           <nav aria-label="Sections">
-            {nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+            {nav.map(([label, href]) => {
+              const on = active === href.slice(1);
+              return (
+                <a key={href} href={href} className={on ? 'active' : undefined} aria-current={on ? 'location' : undefined}>
+                  {label}
+                </a>
+              );
+            })}
           </nav>
         </div>
       </header>
@@ -342,12 +406,19 @@ export default function App() {
         <section id="skills" className="wrap section">
           <h2>Skills</h2>
           <div className="skills">
-            {Object.entries(skills).map(([group, list]) => (
-              <div key={group}>
-                <h3>{group}</h3>
-                <ul className="tags">
-                  {list.map((s) => <li key={s}>{s}</li>)}
+            {skills.map((g) => (
+              <div key={g.group} className={`skill-card tone-${g.tone}`}>
+                <div className="skill-head">
+                  <span className="skill-icon"><Icon d={icons[g.icon]} size={18} /></span>
+                  <h3>{g.group}</h3>
+                </div>
+                <p className="skill-blurb">{g.blurb}</p>
+                <ul className="skill-core">
+                  {g.core.map((s) => <li key={s}>{s}</li>)}
                 </ul>
+                <p className="skill-more">
+                  <span>Also</span> {g.more.join(' · ')}
+                </p>
               </div>
             ))}
           </div>
