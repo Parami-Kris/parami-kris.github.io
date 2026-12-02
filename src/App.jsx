@@ -207,7 +207,7 @@ const skills = [
     tone: 'blue',
     icon: 'spark',
     blurb: 'LLM apps, agents and classic ML, with the checks that make them trustworthy.',
-    core: ['Machine learning', 'Deep learning', 'NLP', 'Generative AI', 'LLMs', 'LangGraph', 'RAG', 'Prompt engineering', 'Guardrails & human review'],
+    core: ['Machine learning', 'Deep learning', 'NLP', 'Generative AI', 'LLMs', 'LangGraph', 'Prompt engineering', 'RAG', 'Guardrails & human review'],
     more: ['Gradient boosting', 'Embeddings', 'LSTM / attention', 'Autoencoders', 'YOLO', 'TensorFlow', 'scikit-learn'],
   },
   {
