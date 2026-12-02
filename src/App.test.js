@@ -1,8 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('leads with name, role and projects', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/AI Engineer/);
+  expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Finvest' })).toBeInTheDocument();
 });
